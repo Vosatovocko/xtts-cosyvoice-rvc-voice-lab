@@ -1,0 +1,65 @@
+# ============================================================
+# Voice AI Backend — Dependencies
+# ============================================================
+#
+# STEP 1: Install PyTorch with CUDA FIRST (before anything else).
+# Check https://pytorch.org/get-started/locally/ for your CUDA version.
+#
+# Choose a PyTorch build compatible with your operating system, GPU, and
+# installed NVIDIA driver. Older GPUs may require an older supported release.
+#   python -m pip install torch==2.1.2+cu118 torchaudio==2.1.2+cu118 \
+#       --index-url https://download.pytorch.org/whl/cu118
+#
+# Example CUDA 12.1 install:
+#   pip install torch==2.1.2+cu121 torchaudio==2.1.2+cu121 \
+#       --index-url https://download.pytorch.org/whl/cu121
+#
+# STEP 2: python -m pip install -r requirements.txt
+#
+# STEP 3: Download model assets (see README section in main.py).
+# ============================================================
+
+# --- FastAPI web framework ---
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32     # Required for UploadFile / Form support
+aiofiles==25.1.0              # Async file I/O helpers
+
+# --- Coqui TTS (XTTS-v2) ---
+# Use the maintained Coqui fork; the legacy TTS package pins NumPy 1.22 on
+# Python 3.10, conflicting with this project's audio dependencies.
+coqui-tts==0.26.0
+
+# --- fairseq (HuBERT SSL feature extractor) ---
+# fairseq is not on PyPI regularly; install from GitHub for stability:
+#   pip install git+https://github.com/facebookresearch/fairseq.git
+# Or try the PyPI release:
+fairseq==0.12.2
+
+# --- RVC inference (synthesis model definitions) ---
+# Provides the SynthesizerTrnMs256NSFsid / SynthesizerTrnMs768NSFsid classes
+# and a convenience inference wrapper. The v2v_module.py will also look for
+# a local clone of the RVC WebUI repo in PYTHONPATH as an alternative.
+rvc-python==0.0.6
+
+# --- FAISS (nearest-neighbor feature retrieval) ---
+# CPU FAISS works with the server's package index and does not require a CUDA
+# toolkit build. Feature retrieval is CPU-side; RVC/HuBERT inference uses CUDA.
+faiss-cpu==1.8.0.post1
+
+# --- Audio processing ---
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.15.3
+numpy==1.25.2
+
+# --- Pitch extraction ---
+pyworld==0.3.5                # WORLD vocoder (F0 via Harvest/Dio + StoneMask)
+praat-parselmouth==0.4.7      # Optional: Praat-based pitch as an alternative
+
+# --- Utilities ---
+pydantic==2.13.5
+
+# Tested compatibility pins for XTTS/HuBERT imports.
+transformers==4.47.1
+setuptools==80.9.0

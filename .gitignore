@@ -1,0 +1,52 @@
+# Upstream source checkout
+/cosyvoice_src/
+
+# Private handoff notes
+/IMPLEMENTATION_voice.md
+/UNIVERSALCEFR_TECHNICAL_GUIDE.md
+
+# Python environments and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.cosyvoice-venv/
+venv/
+env/
+.uv-cache/
+.ruff_cache/
+.pytest_cache/
+
+# Credentials and caches
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.cache/
+.hf_cache/
+.torch_cache/
+.modelscope_cache/
+.modelscope/
+wandb/
+mlruns/
+
+# Private inputs, models, and generated outputs
+/voices/
+/outputs/
+/models/*
+!/models/ASSET_SOURCES.md
+*.pt
+*.pth
+*.index
+*.onnx
+*.safetensors
+*.ckpt
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.aiff
+*.mp4
+checkpoints/
+*.log
+.DS_Store
