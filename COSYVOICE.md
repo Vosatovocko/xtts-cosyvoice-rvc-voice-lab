@@ -2,6 +2,40 @@
 
 CosyVoice runs in its own environment; it does not replace or modify the working XTTS environment. The source checkout is `cosyvoice_src/`, the inference environment is `cosyvoice_src/.cosyvoice-venv/`, and the selected checkpoint is `models/cosyvoice3/`.
 
+## Download model assets
+
+XTTS-v2 downloads its model the first time `generate_tts.py` runs. Review and
+accept the model terms when prompted. For CosyVoice 3, first prepare the
+separate environment described below, then download the pinned upstream
+checkpoint (about 5.1 GiB) into the path expected by the inference script:
+
+```bash
+cosyvoice_src/.cosyvoice-venv/bin/python -m pip install huggingface_hub
+HF_HOME=.hf_cache cosyvoice_src/.cosyvoice-venv/bin/python - <<'PY'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+    revision="29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+    local_dir="models/cosyvoice3",
+)
+PY
+```
+
+The optional HuBERT checkpoint used by RVC can be downloaded from its pinned
+source:
+
+```bash
+mkdir -p models
+curl --fail --location --retry 3 \
+  https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/hubert_base.pt \
+  --output models/hubert_base.pt
+```
+
+Model files are excluded from Git. Check their licenses and provenance in
+[models/ASSET_SOURCES.md](models/ASSET_SOURCES.md) before downloading or using
+them; use only authorized reference recordings.
+
 ## Generate speech
 
 From the project root, run:
